@@ -8,13 +8,12 @@
     .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
 </style>
 
+<h1>{{message}}</h1>
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>D:/wamp64/www/PROJ_SYMFONY/api_ville/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>D:/wamp64/www/PROJ_SYMFONY/api_ville/templates/home/index.html.twig</code></li>
-    </ul>
+    <a href = "{{ path('app_register')}}">Enregistrez-vous</a> - 
+    <a href = "{{ path('app_login')}}">Login</a> - 
+    <a href = "{{ path('app_logout')}}">Logout</a> -
+    <a href = "{{ path('app_villes_france_index')}}">Villes</a> 
+    <a href = "{{ path('app_user_index')}}">user</a>
 </div>
 {% endblock %}

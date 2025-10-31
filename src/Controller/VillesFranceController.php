@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/villes/france')]
+#[Route('/villes_de_france')]
 final class VillesFranceController extends AbstractController
 {
     #[Route(name: 'app_villes_france_index', methods: ['GET'])]
@@ -22,6 +22,31 @@ final class VillesFranceController extends AbstractController
         ]);
     }
 
+    #[Route('/', name: 'app_villes_france_findbyville', methods: ['GET', 'POST'])]
+    public function findByVille(VillesFranceRepository $villesFranceRepository)
+    {
+        $nomVille = $_GET['ville'];
+        $villes = $villesFranceRepository->findLike('nom_reel', $nomVille);
+        dd($villes);
+    }
+
+    #[Route('/', name: 'app_villes_france_findbycp', methods: ['GET', 'POST'])]
+    public function findByCP(VillesFranceRepository $villesFranceRepository)
+    {
+        $cpVille = $_GET['code'];
+        $villes = $villesFranceRepository->findBy(['code_postal'=> $cpVille]);
+        dd($villes);
+    }
+
+    #[Route('/', name: 'app_villes_france_findbydept', methods: ['GET', 'POST'])]
+    public function findByDept(VillesFranceRepository $villesFranceRepository)
+    {
+        $deptVille = $_GET['departement'];
+        $villes = $villesFranceRepository->findLikeRight('code_postal', $deptVille);
+        dd($villes);
+    }
+
+    
     #[Route('/new', name: 'app_villes_france_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {

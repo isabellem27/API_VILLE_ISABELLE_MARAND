@@ -16,6 +16,31 @@ class VillesFranceRepository extends ServiceEntityRepository
         parent::__construct($registry, VillesFrance::class);
     }
 
+     /**
+     * @return VillesFrance[] Returns an array of VillesFrance objects
+     */
+       public function findLike($field, $value): array
+       {
+           return $this->createQueryBuilder('v')
+               ->andWhere('v.' . $field . ' LIKE = :val')
+               ->setParameter('val', '%' . $value . '%')
+               ->orderBy('v.nom_reel', 'ASC')
+               ->getQuery()
+               ->getResult()
+           ;
+       }
+
+       public function findLikeRight($field, $value): array
+       {
+           return $this->createQueryBuilder('v')
+               ->andWhere('v.' . $field . ' LIKE = :val')
+               ->setParameter('val', $value . '%')
+               ->orderBy('v.nom_reel', 'ASC')              
+               ->getQuery()
+               ->getResult()
+           ;
+       }
+
     //    /**
     //     * @return VillesFrance[] Returns an array of VillesFrance objects
     //     */
