@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}VillesFrance{% endblock %}
+
+{% block body %}
+    <h1>VillesFrance</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ villes_france.id }}</td>
+            </tr>
+            <tr>
+                <th>Departement</th>
+                <td>{{ villes_france.departement }}</td>
+            </tr>
+            <tr>
+                <th>Slug</th>
+                <td>{{ villes_france.slug }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ villes_france.nom }}</td>
+            </tr>
+            <tr>
+                <th>NomSimple</th>
+                <td>{{ villes_france.nomSimple }}</td>
+            </tr>
+            <tr>
+                <th>NomReel</th>
+                <td>{{ villes_france.nomReel }}</td>
+            </tr>
+            <tr>
+                <th>NomSoundex</th>
+                <td>{{ villes_france.nomSoundex }}</td>
+            </tr>
+            <tr>
+                <th>NomMetaphone</th>
+                <td>{{ villes_france.nomMetaphone }}</td>
+            </tr>
+            <tr>
+                <th>CodePostal</th>
+                <td>{{ villes_france.codePostal }}</td>
+            </tr>
+            <tr>
+                <th>Commune</th>
+                <td>{{ villes_france.commune }}</td>
+            </tr>
+            <tr>
+                <th>CodeCommune</th>
+                <td>{{ villes_france.codeCommune }}</td>
+            </tr>
+            <tr>
+                <th>Arrondissement</th>
+                <td>{{ villes_france.arrondissement }}</td>
+            </tr>
+            <tr>
+                <th>Canton</th>
+                <td>{{ villes_france.canton }}</td>
+            </tr>
+            <tr>
+                <th>Amdi</th>
+                <td>{{ villes_france.amdi }}</td>
+            </tr>
+            <tr>
+                <th>Population2010</th>
+                <td>{{ villes_france.population2010 }}</td>
+            </tr>
+            <tr>
+                <th>Population1999</th>
+                <td>{{ villes_france.population1999 }}</td>
+            </tr>
+            <tr>
+                <th>Population2012</th>
+                <td>{{ villes_france.population2012 }}</td>
+            </tr>
+            <tr>
+                <th>Densite2010</th>
+                <td>{{ villes_france.densite2010 }}</td>
+            </tr>
+            <tr>
+                <th>Surface</th>
+                <td>{{ villes_france.surface }}</td>
+            </tr>
+            <tr>
+                <th>LongitudeDeg</th>
+                <td>{{ villes_france.longitudeDeg }}</td>
+            </tr>
+            <tr>
+                <th>LatitudeDeg</th>
+                <td>{{ villes_france.latitudeDeg }}</td>
+            </tr>
+            <tr>
+                <th>LongitudeGrd</th>
+                <td>{{ villes_france.longitudeGrd }}</td>
+            </tr>
+            <tr>
+                <th>LatitudeGrd</th>
+                <td>{{ villes_france.latitudeGrd }}</td>
+            </tr>
+            <tr>
+                <th>LongitudeDms</th>
+                <td>{{ villes_france.longitudeDms }}</td>
+            </tr>
+            <tr>
+                <th>LatitudeDms</th>
+                <td>{{ villes_france.latitudeDms }}</td>
+            </tr>
+            <tr>
+                <th>Zmin</th>
+                <td>{{ villes_france.zmin }}</td>
+            </tr>
+            <tr>
+                <th>Zmax</th>
+                <td>{{ villes_france.zmax }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_villes_france_index') }}">back to list</a>
+
+    <a href="{{ path('app_villes_france_edit', {'id': villes_france.id}) }}">edit</a>
+
+    {{ include('villes_france/_delete_form.html.twig') }}
+{% endblock %}

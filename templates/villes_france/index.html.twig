@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}VillesFrance index{% endblock %}
+
+{% block body %}
+    <h1>VillesFrance index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Departement</th>
+                <th>Slug</th>
+                <th>Nom</th>
+                <th>NomSimple</th>
+                <th>NomReel</th>
+                <th>NomSoundex</th>
+                <th>NomMetaphone</th>
+                <th>CodePostal</th>
+                <th>Commune</th>
+                <th>CodeCommune</th>
+                <th>Arrondissement</th>
+                <th>Canton</th>
+                <th>Amdi</th>
+                <th>Population2010</th>
+                <th>Population1999</th>
+                <th>Population2012</th>
+                <th>Densite2010</th>
+                <th>Surface</th>
+                <th>LongitudeDeg</th>
+                <th>LatitudeDeg</th>
+                <th>LongitudeGrd</th>
+                <th>LatitudeGrd</th>
+                <th>LongitudeDms</th>
+                <th>LatitudeDms</th>
+                <th>Zmin</th>
+                <th>Zmax</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for villes_france in villes_frances %}
+            <tr>
+                <td>{{ villes_france.id }}</td>
+                <td>{{ villes_france.departement }}</td>
+                <td>{{ villes_france.slug }}</td>
+                <td>{{ villes_france.nom }}</td>
+                <td>{{ villes_france.nomSimple }}</td>
+                <td>{{ villes_france.nomReel }}</td>
+                <td>{{ villes_france.nomSoundex }}</td>
+                <td>{{ villes_france.nomMetaphone }}</td>
+                <td>{{ villes_france.codePostal }}</td>
+                <td>{{ villes_france.commune }}</td>
+                <td>{{ villes_france.codeCommune }}</td>
+                <td>{{ villes_france.arrondissement }}</td>
+                <td>{{ villes_france.canton }}</td>
+                <td>{{ villes_france.amdi }}</td>
+                <td>{{ villes_france.population2010 }}</td>
+                <td>{{ villes_france.population1999 }}</td>
+                <td>{{ villes_france.population2012 }}</td>
+                <td>{{ villes_france.densite2010 }}</td>
+                <td>{{ villes_france.surface }}</td>
+                <td>{{ villes_france.longitudeDeg }}</td>
+                <td>{{ villes_france.latitudeDeg }}</td>
+                <td>{{ villes_france.longitudeGrd }}</td>
+                <td>{{ villes_france.latitudeGrd }}</td>
+                <td>{{ villes_france.longitudeDms }}</td>
+                <td>{{ villes_france.latitudeDms }}</td>
+                <td>{{ villes_france.zmin }}</td>
+                <td>{{ villes_france.zmax }}</td>
+                <td>
+                    <a href="{{ path('app_villes_france_show', {'id': villes_france.id}) }}">show</a>
+                    <a href="{{ path('app_villes_france_edit', {'id': villes_france.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="28">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_villes_france_new') }}">Create new</a>
+{% endblock %}
