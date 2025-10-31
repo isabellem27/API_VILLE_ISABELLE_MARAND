@@ -24,7 +24,7 @@ class VillesFranceRepository extends ServiceEntityRepository
            return $this->createQueryBuilder('v')
                ->andWhere('v.' . $field . ' LIKE = :val')
                ->setParameter('val', '%' . $value . '%')
-               ->orderBy('v.nom_reel', 'ASC')
+               ->orderBy('v.' . $field, 'ASC')
                ->getQuery()
                ->getResult()
            ;
@@ -35,7 +35,7 @@ class VillesFranceRepository extends ServiceEntityRepository
            return $this->createQueryBuilder('v')
                ->andWhere('v.' . $field . ' LIKE = :val')
                ->setParameter('val', $value . '%')
-               ->orderBy('v.nom_reel', 'ASC')              
+               ->orderBy('v.' . $field, 'ASC')              
                ->getQuery()
                ->getResult()
            ;

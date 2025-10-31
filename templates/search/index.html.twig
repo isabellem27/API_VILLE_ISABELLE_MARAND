@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche d'une liste de villes{% endblock %}
+
+{% block body %}
+<select name="field" id="">
+    <option value="ville">Ville</option>
+    <option value="departement">Code département</option>
+    <option value="codepostal">Code postal</option>
+</select>
+<input type="text" name="searchText">
+<button id="submit">Recherche</button>
+<div id="result"></div>
+
+<script>
+    const field = document.querySelector("select[name='field']");
+    const searchText = document.querySelector("input[name='searchText']");
+    const submit = document.getElementById("submit");
+    const result = document.getElementById("result");
+    const pathValue = "";
+
+    console.log("value " +  searchText.value);
+
+
+    submit.addEventListener("click", () => {       
+
+        result.innerHTML = "";
+        switch (field.value) {
+            case 'ville':
+            pathValue = "{{ path('app_villes_france_findbyville')}}?ville=" + searchText.value;
+             console.log(pathValue);
+                fetch("{{ path('app_villes_france_findbyville')}}?ville=" + searchText.value)
+                    .then(response => response.json())
+                    .then(json => {
+                        console.log(json)
+                        if (json.length) {
+                            for (const [key, value] of Object.entries(json)) {
+                                console.log(value);
+                                result.innerHTML += `
+                                <ul>
+                                    <li>${value.nomReel}</li>
+                                    <li>${value.codePostal}</li>
+                                    <li>${value.departement}</li>
+                                </ul>
+                                `
+                            }
+                        }
+                    })
+
+                break;
+            case "departement":
+             console.log("{{ path('app_villes_france_findbydept')}}");
+                fetch("{{ path('app_villes_france_findbydept')}}?departement=" + searchText.value)
+                    .then(response => response.json())
+                    .then(json => {
+                        console.log(json)
+                        if (json.length) {
+                            for (const [key, value] of Object.entries(json)) {
+                                console.log(value);
+                                result.innerHTML += `
+                                <ul>
+                                    <li>${value.nomReel}</li>
+                                    <li>${value.codePostal}</li>
+                                    <li>${value.departement}</li>
+                                </ul>
+                                `
+                            }
+                        }
+                    })
+
+                break;  
+            case "codepostal":
+            console.log("{{ path('app_villes_france_findbycp')}}");
+                fetch("{{ path('app_villes_france_findbycp')}}?code=" + searchText.value)
+                    .then(response => response.json())
+                    .then(json => {
+                        console.log(json)
+                        if (json.length) {
+                            for (const [key, value] of Object.entries(json)) {
+                                console.log(value);
+                                result.innerHTML += `
+                                <ul>
+                                    <li>${value.nomReel}</li>
+                                    <li>${value.codePostal}</li>
+                                    <li>${value.departement}</li>
+                                </ul>
+                                `
+                            }
+                        }
+                    })
+
+                break;                 
+        }
+    })
+</script>
+
+{% endblock %}
