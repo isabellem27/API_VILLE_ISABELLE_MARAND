@@ -22,16 +22,16 @@
     console.log("value " +  searchText.value);
 
 
-    submit.addEventListener("click", () => {       
-
+    submit.addEventListener("click", (e) => {       
+        e.preventDefault();
         result.innerHTML = "";
         switch (field.value) {
             case 'ville':
-            pathValue = "{{ path('app_villes_france_findbyville')}}?ville=" + searchText.value;
-             console.log(pathValue);
+            console.log("{{ path('app_villes_france_findbyville')}}?ville=" + searchText.value);
                 fetch("{{ path('app_villes_france_findbyville')}}?ville=" + searchText.value)
                     .then(response => response.json())
                     .then(json => {
+                        console.log("ville");
                         console.log(json)
                         if (json.length) {
                             for (const [key, value] of Object.entries(json)) {
@@ -48,7 +48,7 @@
                     })
 
                 break;
-            case "departement":
+            case 'departement':
              console.log("{{ path('app_villes_france_findbydept')}}");
                 fetch("{{ path('app_villes_france_findbydept')}}?departement=" + searchText.value)
                     .then(response => response.json())
@@ -69,7 +69,7 @@
                     })
 
                 break;  
-            case "codepostal":
+            case 'codepostal':
             console.log("{{ path('app_villes_france_findbycp')}}");
                 fetch("{{ path('app_villes_france_findbycp')}}?code=" + searchText.value)
                     .then(response => response.json())

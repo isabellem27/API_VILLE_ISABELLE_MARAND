@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}VillesFrance index{% endblock %}
+{% block title %}Villesfrance index{% endblock %}
 
 {% block body %}
-    <h1>VillesFrance index</h1>
+    <h1>Villesfrance index</h1>
 
     <table class="table">
         <thead>
@@ -39,19 +39,19 @@
             </tr>
         </thead>
         <tbody>
-        {% for villes_france in villes_frances %}
+        {% for villesfrance in villesfrances %}
             <tr>
                 <td>{{ villes_france.id }}</td>
                 <td>{{ villes_france.departement }}</td>
                 <td>{{ villes_france.slug }}</td>
                 <td>{{ villes_france.nom }}</td>
-                <td>{{ villes_france.nomSimple }}</td>
-                <td>{{ villes_france.nomReel }}</td>
-                <td>{{ villes_france.nomSoundex }}</td>
-                <td>{{ villes_france.nomMetaphone }}</td>
-                <td>{{ villes_france.codePostal }}</td>
+                <td>{{ villes_france.nomsimple }}</td>
+                <td>{{ villes_france.nomreel }}</td>
+                <td>{{ villes_france.nomsoundex }}</td>
+                <td>{{ villes_france.nomsetaphone }}</td>
+                <td>{{ villes_france.codepostal }}</td>
                 <td>{{ villes_france.commune }}</td>
-                <td>{{ villes_france.codeCommune }}</td>
+                <td>{{ villes_france.codecommune }}</td>
                 <td>{{ villes_france.arrondissement }}</td>
                 <td>{{ villes_france.canton }}</td>
                 <td>{{ villes_france.amdi }}</td>
@@ -60,17 +60,17 @@
                 <td>{{ villes_france.population2012 }}</td>
                 <td>{{ villes_france.densite2010 }}</td>
                 <td>{{ villes_france.surface }}</td>
-                <td>{{ villes_france.longitudeDeg }}</td>
-                <td>{{ villes_france.latitudeDeg }}</td>
-                <td>{{ villes_france.longitudeGrd }}</td>
-                <td>{{ villes_france.latitudeGrd }}</td>
-                <td>{{ villes_france.longitudeDms }}</td>
-                <td>{{ villes_france.latitudeDms }}</td>
+                <td>{{ villes_france.longitudedeg }}</td>
+                <td>{{ villes_france.latitudedeg }}</td>
+                <td>{{ villes_france.longitudegrd }}</td>
+                <td>{{ villes_france.latitudegrd }}</td>
+                <td>{{ villes_france.longitudedms }}</td>
+                <td>{{ villes_france.latitudedms }}</td>
                 <td>{{ villes_france.zmin }}</td>
                 <td>{{ villes_france.zmax }}</td>
                 <td>
-                    <a href="{{ path('app_villes_france_show', {'id': villes_france.id}) }}">show</a>
-                    <a href="{{ path('app_villes_france_edit', {'id': villes_france.id}) }}">edit</a>
+                    <a href="{{ path('app_villesfrance_show', {'id': villes_france.id}) }}">show</a>
+                    <a href="{{ path('app_villesfrance_edit', {'id': villes_france.id}) }}">edit</a>
                 </td>
             </tr>
         {% else %}
@@ -81,5 +81,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_villes_france_new') }}">Create new</a>
+    <a href="{{ path('app_villesfrance_new') }}">Create new</a>
 {% endblock %}

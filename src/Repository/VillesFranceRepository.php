@@ -2,7 +2,7 @@
 
 namespace App\Repository;
 
-use App\Entity\VillesFrance;
+use App\Entity\Villesfrance;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

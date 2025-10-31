@@ -23,25 +23,25 @@ class VillesFrance
     private ?string $nom = null;
 
     #[ORM\Column(length: 45, nullable: true)]
-    private ?string $nomSimple = null;
+    private ?string $nomsimple = null;
 
     #[ORM\Column(length: 45, nullable: true)]
-    private ?string $nomReel = null;
+    private ?string $nomreel = null;
 
     #[ORM\Column(length: 20, nullable: true)]
-    private ?string $nomSoundex = null;
+    private ?string $nomsoundex = null;
 
     #[ORM\Column(length: 22, nullable: true)]
-    private ?string $nomMetaphone = null;
+    private ?string $nommetaphone = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $codePostal = null;
+    private ?string $codepostal = null;
 
     #[ORM\Column(length: 3, nullable: true)]
     private ?string $commune = null;
 
     #[ORM\Column(length: 5)]
-    private ?string $codeCommune = null;
+    private ?string $codecommune = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $arrondissement = null;
@@ -68,22 +68,22 @@ class VillesFrance
     private ?float $surface = null;
 
     #[ORM\Column(nullable: true)]
-    private ?float $longitudeDeg = null;
+    private ?float $longitudedeg = null;
 
     #[ORM\Column(nullable: true)]
-    private ?float $latitudeDeg = null;
+    private ?float $latitudedeg = null;
 
     #[ORM\Column(length: 9, nullable: true)]
-    private ?string $longitudeGrd = null;
+    private ?string $longitudegrd = null;
 
     #[ORM\Column(length: 8, nullable: true)]
-    private ?string $latitudeGrd = null;
+    private ?string $latitudegrd = null;
 
     #[ORM\Column(length: 9, nullable: true)]
-    private ?string $longitudeDms = null;
+    private ?string $longitudedms = null;
 
     #[ORM\Column(length: 8, nullable: true)]
-    private ?string $latitudeDms = null;
+    private ?string $latitudedms = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $zmin = null;
@@ -132,62 +132,62 @@ class VillesFrance
         return $this;
     }
 
-    public function getNomSimple(): ?string
+    public function getNomsimple(): ?string
     {
-        return $this->nomSimple;
+        return $this->nomsimple;
     }
 
-    public function setNomSimple(?string $nomSimple): static
+    public function setNomsimple(?string $nomsimple): static
     {
-        $this->nomSimple = $nomSimple;
+        $this->nomsimple = $nomsimple;
 
         return $this;
     }
 
-    public function getNomReel(): ?string
+    public function getNomreel(): ?string
     {
-        return $this->nomReel;
+        return $this->nomreel;
     }
 
-    public function setNomReel(?string $nomReel): static
+    public function setNomreel(?string $nomreel): static
     {
-        $this->nomReel = $nomReel;
+        $this->nomreel = $nomreel;
 
         return $this;
     }
 
-    public function getNomSoundex(): ?string
+    public function getNomsoundex(): ?string
     {
-        return $this->nomSoundex;
+        return $this->nomsoundex;
     }
 
-    public function setNomSoundex(?string $nomSoundex): static
+    public function setNomsoundex(?string $nomsoundex): static
     {
-        $this->nomSoundex = $nomSoundex;
+        $this->nomsoundex = $nomsoundex;
 
         return $this;
     }
 
-    public function getNomMetaphone(): ?string
+    public function getNommetaphone(): ?string
     {
-        return $this->nomMetaphone;
+        return $this->nommetaphone;
     }
 
-    public function setNomMetaphone(?string $nomMetaphone): static
+    public function setNommetaphone(?string $nommetaphone): static
     {
-        $this->nomMetaphone = $nomMetaphone;
+        $this->nommetaphone = $nommetaphone;
 
         return $this;
     }
 
-    public function getCodePostal(): ?string
+    public function getCodepostal(): ?string
     {
-        return $this->codePostal;
+        return $this->codepostal;
     }
 
-    public function setCodePostal(?string $codePostal): static
+    public function setCodepostal(?string $codepostal): static
     {
-        $this->codePostal = $codePostal;
+        $this->codepostal = $codepostal;
 
         return $this;
     }
@@ -204,14 +204,14 @@ class VillesFrance
         return $this;
     }
 
-    public function getCodeCommune(): ?string
+    public function getCodecommune(): ?string
     {
-        return $this->codeCommune;
+        return $this->codecommune;
     }
 
-    public function setCodeCommune(string $codeCommune): static
+    public function setCodecommune(string $codecommune): static
     {
-        $this->codeCommune = $codeCommune;
+        $this->codecommune = $codecommune;
 
         return $this;
     }
@@ -312,74 +312,74 @@ class VillesFrance
         return $this;
     }
 
-    public function getLongitudeDeg(): ?float
+    public function getLongitudedeg(): ?float
     {
-        return $this->longitudeDeg;
+        return $this->longitudedeg;
     }
 
-    public function setLongitudeDeg(?float $longitudeDeg): static
+    public function setLongitudedeg(?float $longitudedeg): static
     {
-        $this->longitudeDeg = $longitudeDeg;
+        $this->longitudedeg = $longitudedeg;
 
         return $this;
     }
 
-    public function getLatitudeDeg(): ?float
+    public function getLatitudedeg(): ?float
     {
-        return $this->latitudeDeg;
+        return $this->latitudedeg;
     }
 
-    public function setLatitudeDeg(?float $latitudeDeg): static
+    public function setLatitudedeg(?float $latitudedeg): static
     {
-        $this->latitudeDeg = $latitudeDeg;
+        $this->latitudedeg = $latitudedeg;
 
         return $this;
     }
 
-    public function getLongitudeGrd(): ?string
+    public function getLongitudegrd(): ?string
     {
-        return $this->longitudeGrd;
+        return $this->longitudegrd;
     }
 
-    public function setLongitudeGrd(?string $longitudeGrd): static
+    public function setLongitudegrd(?string $longitudegrd): static
     {
-        $this->longitudeGrd = $longitudeGrd;
+        $this->longitudegrd = $longitudegrd;
 
         return $this;
     }
 
-    public function getLatitudeGrd(): ?string
+    public function getLatitudegrd(): ?string
     {
-        return $this->latitudeGrd;
+        return $this->latitudegrd;
     }
 
-    public function setLatitudeGrd(?string $latitudeGrd): static
+    public function setLatitudegrd(?string $latitudegrd): static
     {
-        $this->latitudeGrd = $latitudeGrd;
+        $this->latitudegrd = $latitudegrd;
 
         return $this;
     }
 
-    public function getLongitudeDms(): ?string
+    public function getLongitudedms(): ?string
     {
-        return $this->longitudeDms;
+        return $this->longitudedms;
     }
 
-    public function setLongitudeDms(?string $longitudeDms): static
+    public function setLongitudedms(?string $longitudedms): static
     {
-        $this->longitudeDms = $longitudeDms;
+        $this->longitudedms = $longitudedms;
 
         return $this;
     }
 
-    public function getLatitudeDms(): ?string
+    public function getLatitudedms(): ?string
     {
-        return $this->latitudeDms;
+        return $this->latitudedms;
     }
 
-    public function setLatitudeDms(?string $latitudeDms): static
+    public function setLatitudedms(?string $latitudedms): static
     {
-        $this->latitudeDms = $latitudeDms;
+        $this->latitudedms = $latitudedms;
 
         return $this;
     }

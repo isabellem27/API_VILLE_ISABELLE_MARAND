@@ -21,32 +21,32 @@ final class VillesFranceController extends AbstractController
         $jsonResponse = [];
         foreach ($villes as $key => $value) {
             $jsonResponse[$key]['id'] =  $value->getId('id');
-            $jsonResponse[$key]['departement'] =  $value->getTitle('departement');
-            $jsonResponse[$key]['slug'] =  $value->getYear('slug');
-            $jsonResponse[$key]['nom'] =  $value->getCast('nom');
-            $jsonResponse[$key]['nomSimple'] =  $value->getPlot('nomSimple');
-            $jsonResponse[$key]['nomReel'] =  $value->getSlug('nomReel');
-            $jsonResponse[$key]['nomSoundex'] =  $value->getDirectors('nomSoundex');
-            $jsonResponse[$key]['nomMetaphone'] =  $value->getWriters('nomMetaphone');
-            $jsonResponse[$key]['codePostal'] =  $value->getRuntime('codePostal');
-            $jsonResponse[$key]['commune'] =  $value->getGenres('commune');
-            $jsonResponse[$key]['codeCommune'] =  $value->getGenres('codeCommune');
-            $jsonResponse[$key]['arrondissement'] =  $value->getGenres('arrondissement');
-            $jsonResponse[$key]['canton'] =  $value->getGenres('canton');
-            $jsonResponse[$key]['amdi'] =  $value->getGenres('amdi');
-            $jsonResponse[$key]['population2010'] =  $value->getGenres('population2010');
-            $jsonResponse[$key]['population1999'] =  $value->getGenres('population1999');
-            $jsonResponse[$key]['population2012'] =  $value->getGenres('population2012');
-            $jsonResponse[$key]['densite2010'] =  $value->getGenres('densite2010');
-            $jsonResponse[$key]['surface'] =  $value->getGenres('surface');
-            $jsonResponse[$key]['longitudeDeg'] =  $value->getGenres('longitudeDeg');
-            $jsonResponse[$key]['latitudeDeg'] =  $value->getGenres('latitudeDeg');
-            $jsonResponse[$key]['longitudeGrd'] =  $value->getGenres('longitudeGrd');
-            $jsonResponse[$key]['latitudeGrd'] =  $value->getGenres('latitudeGrd');
-            $jsonResponse[$key]['longitudeDms'] =  $value->getGenres('longitudeDms');
-            $jsonResponse[$key]['latitudeDms'] =  $value->getGenres('latitudeDms');
-            $jsonResponse[$key]['zmin'] =  $value->getGenres('zmin');
-            $jsonResponse[$key]['zmax'] =  $value->getGenres('zmax');
+            $jsonResponse[$key]['departement'] =  $value->getDepartement('departement');
+            $jsonResponse[$key]['slug'] =  $value->getSlug('slug');
+            $jsonResponse[$key]['nom'] =  $value->getNom('nom');
+            $jsonResponse[$key]['nomSimple'] =  $value->getNomsimple('nomsimple');
+            $jsonResponse[$key]['nomReel'] =  $value->getNomreel('nomreel');
+            $jsonResponse[$key]['nomSoundex'] =  $value->getNomsoundex('nomsoundex');
+            $jsonResponse[$key]['nomMetaphone'] =  $value->getNommetaphone('nommetaphone');
+            $jsonResponse[$key]['codePostal'] =  $value->getCodepostal('codepostal');
+            $jsonResponse[$key]['commune'] =  $value->getCommune('commune');
+            $jsonResponse[$key]['codeCommune'] =  $value->getCodecommune('codecommune');
+            $jsonResponse[$key]['arrondissement'] =  $value->getArrondissement('arrondissement');
+            $jsonResponse[$key]['canton'] =  $value->getCanton('canton');
+            $jsonResponse[$key]['amdi'] =  $value->getAmdi('amdi');
+            $jsonResponse[$key]['population2010'] =  $value->getPopulation2010('population2010');
+            $jsonResponse[$key]['population1999'] =  $value->getPopulation1999('population1999');
+            $jsonResponse[$key]['population2012'] =  $value->getPopulation2012('population2012');
+            $jsonResponse[$key]['densite2010'] =  $value->getDensite2010('densite2010');
+            $jsonResponse[$key]['surface'] =  $value->getSurface('surface');
+            $jsonResponse[$key]['longitudeDeg'] =  $value->getLongitudedeg('longitudedeg');
+            $jsonResponse[$key]['latitudeDeg'] =  $value->getLatitudedeg('latitudedeg');
+            $jsonResponse[$key]['longitudeGrd'] =  $value->getLongitudegrd('longitudegrd');
+            $jsonResponse[$key]['latitudeGrd'] =  $value->getlatitudegrd('latitudegrd');
+            $jsonResponse[$key]['longitudeDms'] =  $value->getLongitudegms('longitudedms');
+            $jsonResponse[$key]['latitudeDms'] =  $value->getLatitudegms('latitudedms');
+            $jsonResponse[$key]['zmin'] =  $value->getZmin('zmin');
+            $jsonResponse[$key]['zmax'] =  $value->getZmax('zmax');
         }
         return $jsonResponse;
     }
@@ -60,11 +60,13 @@ final class VillesFranceController extends AbstractController
     }
 
     #[Route('/ville', name: 'app_villes_france_findbyville', methods: ['GET', 'POST'])]
-    public function findByVille(VillesFranceRepository $villesFranceRepository): JsonResponse
+    public function findByVille(request $request, VillesFranceRepository $villesFranceRepository): JsonResponse
     {
-        $nomVille = $_GET['ville'];
+        //$nomVille = $_GET['ville'];
+        $nomVille =$request->query->get('ville');
+        dd($nomVille);
         $villes = $villesFranceRepository->findLike('nomReel', $nomVille);
-
+        dd($villes);
         return new JsonResponse($this->formatJson($villes));
     }
 
@@ -87,7 +89,7 @@ final class VillesFranceController extends AbstractController
     }
 
 
-    #[Route('/new', name: 'app_villes_france_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'app_villesfrance_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $villesFrance = new VillesFrance();
@@ -98,24 +100,24 @@ final class VillesFranceController extends AbstractController
             $entityManager->persist($villesFrance);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_villes_france_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_villesfrance_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('villes_france/new.html.twig', [
-            'villes_france' => $villesFrance,
+        return $this->render('villesfrance/new.html.twig', [
+            'villesfrance' => $villesFrance,
             'form' => $form,
         ]);
     }
 
-    #[Route('/{id}', name: 'app_villes_france_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'app_villesfrance_show', methods: ['GET'])]
     public function show(VillesFrance $villesFrance): Response
     {
-        return $this->render('villes_france/show.html.twig', [
+        return $this->render('villesfrance/show.html.twig', [
             'villes_france' => $villesFrance,
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_villes_france_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_villesfrance_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, VillesFrance $villesFrance, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(VillesFranceType::class, $villesFrance);
@@ -124,16 +126,16 @@ final class VillesFranceController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_villes_france_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_villesfrance_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('villes_france/edit.html.twig', [
+        return $this->render('villesfrance/edit.html.twig', [
             'villes_france' => $villesFrance,
             'form' => $form,
         ]);
     }
 
-    #[Route('/{id}', name: 'app_villes_france_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'app_villesfrance_delete', methods: ['POST'])]
     public function delete(Request $request, VillesFrance $villesFrance, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$villesFrance->getId(), $request->getPayload()->getString('_token'))) {
@@ -141,7 +143,7 @@ final class VillesFranceController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_villes_france_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_villesfrance_index', [], Response::HTTP_SEE_OTHER);
     }
 
     

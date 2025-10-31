@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Villesfrance{% endblock %}
+
+{% block body %}
+    <h1>Edit Villesfrance</h1>
+
+    {{ include('villesfrance/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_villesfrance_index') }}">back to list</a>
+
+    {{ include('villesfrance/_delete_form.html.twig') }}
+{% endblock %}

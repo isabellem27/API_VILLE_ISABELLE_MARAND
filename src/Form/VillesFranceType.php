@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\VillesFrance;
+use App\Entity\Villesfrance;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -15,13 +15,13 @@ class VillesFranceType extends AbstractType
             ->add('departement')
             ->add('slug')
             ->add('nom')
-            ->add('nomSimple')
-            ->add('nomReel')
-            ->add('nomSoundex')
-            ->add('nomMetaphone')
-            ->add('codePostal')
+            ->add('nomsimple')
+            ->add('nomreel')
+            ->add('nomsoundex')
+            ->add('nommetaphone')
+            ->add('codepostal')
             ->add('commune')
-            ->add('codeCommune')
+            ->add('codecommune')
             ->add('arrondissement')
             ->add('canton')
             ->add('amdi')
@@ -30,12 +30,12 @@ class VillesFranceType extends AbstractType
             ->add('population2012')
             ->add('densite2010')
             ->add('surface')
-            ->add('longitudeDeg')
-            ->add('latitudeDeg')
-            ->add('longitudeGrd')
-            ->add('latitudeGrd')
-            ->add('longitudeDms')
-            ->add('latitudeDms')
+            ->add('longitudedeg')
+            ->add('latitudedeg')
+            ->add('longitudegrd')
+            ->add('latitudegrd')
+            ->add('longitudedms')
+            ->add('latitudedms')
             ->add('zmin')
             ->add('zmax')
         ;
@@ -44,7 +44,7 @@ class VillesFranceType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => VillesFrance::class,
+            'data_class' => Villesfrance::class,
         ]);
     }
 }
